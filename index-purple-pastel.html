@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5fb">
+<title>NamKheang — Our New Year 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--lav:#d9c8ff;--pink:#ffc9e8;--muted:#c3c4e7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff;background:radial-gradient(ellipse at 50% 0%,#29265d 0%,#111638 42%,#07091d 100%);font-family:Kanit,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 22% 35%,#8e62d522,transparent 35%),radial-gradient(ellipse at 78% 60%,#ec83c51c,transparent 32%);filter:blur(25px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%, -2%) scale(1.08)}}
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 55px;position:relative}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#d8c7ff;font-size:.78rem}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,6.6rem);line-height:1.02;margin:18px 0 10px;background:linear-gradient(110deg,#fff 10%,#e4d5ff 48%,#ffcce9 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 45px #d3b4ff22}
+.amp{font-family:Kanit,sans-serif;font-size:.55em;color:#f7c9ee}
+.subtitle{color:#d7d7f1;font-weight:300;font-size:clamp(1rem,3vw,1.25rem);margin:8px 0 28px}
+.orbit{width:min(78vw,330px);aspect-ratio:1;border:1px solid #d8c8ff55;border-radius:50%;display:grid;place-items:center;position:relative;margin:5px auto 26px;box-shadow:0 0 60px #9d82ff20,inset 0 0 55px #a88aff13}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #e6d7ff2c;border-radius:50%;inset:12%;transform:rotate(-32deg) scaleX(1.45)}
+.orbit:after{transform:rotate(48deg) scaleX(1.45)}
+.moon{width:43%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#f3e9ff 18%,#cbb8ff 55%,#7867b8 100%);box-shadow:0 0 35px #cbb8ff88,0 0 90px #bca3ff55;position:relative}
+.moon:after{content:"";position:absolute;width:95%;height:95%;border-radius:50%;background:#141638;left:27%;top:-7%;filter:blur(1px)}
+.spark{position:absolute;color:#ffe4fb;font-size:1.25rem;animation:twinkle 2.2s ease-in-out infinite alternate}
+.s1{top:12%;left:17%}.s2{right:12%;top:28%;animation-delay:.7s}.s3{bottom:13%;left:25%;animation-delay:1.2s}.s4{bottom:20%;right:19%;animation-delay:.4s}
+@keyframes twinkle{from{opacity:.3;transform:scale(.75)}to{opacity:1;transform:scale(1.25)}}
+.count-label{color:#d9d2f6;font-size:.9rem;letter-spacing:.08em}
+.countdown{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 28px}
+.time{min-width:68px;padding:12px 13px;border:1px solid #d8c8ff42;background:#ffffff0b;border-radius:16px;backdrop-filter:blur(8px)}
+.time strong{display:block;font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff}
+.time span{font-size:.72rem;color:#c9c6e8}
+.btn{border:1px solid #e4cfff88;border-radius:999px;padding:13px 24px;color:#17122e;background:linear-gradient(110deg,#e6d6ff,#ffcfe9);font:500 1rem Kanit;cursor:pointer;box-shadow:0 8px 35px #d7baff33;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #d7baff55}
+.scroll{position:absolute;bottom:22px;color:#bdbbdf;font-size:.8rem;opacity:.8}
+section{padding:78px 20px;max-width:850px;margin:auto;text-align:center}
+.kicker{color:#d7bfff;letter-spacing:.2em;font-size:.75rem}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.3rem);font-weight:600;margin:12px 0 20px}
+.message-card{padding:clamp(24px,6vw,48px);border:1px solid #d8c8ff45;background:linear-gradient(145deg,#ffffff12,#ffffff05);border-radius:28px;box-shadow:0 20px 70px #0003;backdrop-filter:blur(12px);text-align:left;position:relative;overflow:hidden}
+.message-card:before{content:"✦";position:absolute;right:25px;top:10px;font-size:5rem;color:#e5caff18}
+.message-card p{color:#e6e2f7;font-weight:300;line-height:2;font-size:1.02rem;margin:0 0 15px}
+.signature{text-align:right;color:#ffd4ed;font-size:1.1rem;margin-top:25px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:28px}
+.promise div{border:1px solid #d8c8ff35;border-radius:20px;padding:20px 15px;background:#ffffff09;color:#e6e0fa}
+.promise b{display:block;font-size:1.7rem;margin-bottom:8px}
+footer{text-align:center;padding:35px 20px 55px;color:#b9b7d9;font-size:.85rem}
+footer span{color:#ffc9e8}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
+.hidden{display:none}
+.reveal{animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.time{min-width:61px;padding:10px}.time strong{font-size:1.5rem}.orbit{width:72vw}}
+
+.gift-wrap{max-width:560px;margin:0 auto;padding:30px 20px 34px;border:1px solid #d8c8ff40;border-radius:28px;background:linear-gradient(145deg,#ffffff10,#ffffff05);box-shadow:0 20px 70px #0003}
+.gift-box{width:142px;height:118px;margin:14px auto 35px;position:relative;cursor:pointer;outline:none;filter:drop-shadow(0 12px 22px #c69aff55);transition:transform .25s}
+.gift-box:hover{transform:translateY(-7px) rotate(-3deg)}
+.gift-box:before{content:"";position:absolute;left:0;bottom:0;width:142px;height:88px;border-radius:8px 8px 15px 15px;background:linear-gradient(120deg,#9b70e8,#6e4ab8);border:1px solid #e7d5ff99}
+.gift-lid{position:absolute;z-index:2;left:-8px;top:18px;width:158px;height:28px;border-radius:7px;background:linear-gradient(110deg,#d9b8ff,#a77be9);border:1px solid #f4e6ff}
+.gift-ribbon-v{position:absolute;z-index:3;left:59px;bottom:0;width:24px;height:88px;background:linear-gradient(90deg,#ffd5ed,#fff0fa,#e9a9d8)}
+.gift-ribbon-h{position:absolute;z-index:3;left:0;bottom:36px;width:142px;height:17px;background:linear-gradient(#ffd5ed,#e9a9d8)}
+.gift-bow{position:absolute;z-index:4;top:-14px;left:48px;font-size:43px;transform:rotate(-8deg)}
+.gift-box.opening{animation:giftPop .65s ease}
+@keyframes giftPop{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.13) rotate(8deg)}70%{transform:scale(.94) rotate(-7deg)}100%{transform:scale(1) rotate(0)}}
+.gift-result{min-height:155px;margin:25px auto 0;padding:22px 16px;border-radius:20px;background:#ffffff0b;border:1px solid #e4d5ff35;max-width:440px}
+.gift-emoji{font-size:2.6rem;margin-bottom:7px}
+.gift-name{font-size:1.25rem;color:#ffe0f2;font-weight:500}
+.gift-result p{color:#d8d3ed;line-height:1.8;font-weight:300;margin:8px 0 0}
+.again{margin-top:17px;background:transparent;border:0;color:#e7d4ff;font:400 .95rem Kanit;text-decoration:underline;cursor:pointer}
+
+/* Cute Pastel Pink & Purple Theme */
+:root {
+  --lav: #eadfff;
+  --pink: #ffd8ee;
+  --muted: #eee7ff;
+}
+
+body {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, #7563ad 0%, #484477 40%, #252b55 100%);
+}
+
+.nebula {
+  background:
+    radial-gradient(ellipse at 18% 28%, #e6a9ff66, transparent 38%),
+    radial-gradient(ellipse at 82% 54%, #ffb8df55, transparent 36%),
+    radial-gradient(ellipse at 52% 90%, #9edbff35, transparent 38%);
+  filter: blur(32px);
+}
+
+.eyebrow, .kicker {
+  color: #ffe0f3;
+  text-shadow: 0 0 16px #ffbce9aa;
+}
+
+h1 {
+  background: linear-gradient(110deg, #fff, #f4eaff, #ffc9e8, #fff0bd);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.subtitle, .count-label {
+  color: #fff0fa;
+}
+
+.orbit {
+  border-color: #f7dcff99;
+  background: radial-gradient(circle, #ffffff18, transparent 67%);
+  box-shadow: 0 0 70px #d9b8ff66, inset 0 0 60px #f3caff35;
+}
+
+.orbit:before, .orbit:after {
+  border-color: #ffe4ff77;
+}
+
+.moon {
+  box-shadow: 0 0 45px #f1d5ffcc, 0 0 110px #d6b5ff99;
+}
+
+.time {
+  border-color: #f5dfff99;
+  background: linear-gradient(145deg, #ffffff30, #ffffff12);
+  box-shadow: 0 8px 28px #11133c35;
+}
+
+.time strong {
+  color: #fff4fb;
+  text-shadow: 0 0 18px #ffc8e8aa;
+}
+
+.time span {
+  color: #f0e5ff;
+}
+
+.btn {
+  border: 1px solid #fff0ff;
+  background: linear-gradient(115deg, #fff0fb, #eadfff, #ffe2ef);
+  color: #4d386d;
+  box-shadow: 0 9px 34px #e6bfff66;
+}
+
+.btn:hover {
+  box-shadow: 0 13px 42px #f6c9ed99;
+}
+
+.message-card, .gift-wrap {
+  border: 1px solid #f5dfff99;
+  background: linear-gradient(145deg, #ffffff30, #ffffff12);
+  box-shadow: 0 20px 70px #10133755, 0 0 35px #e5bfff33;
+}
+
+.message-card p {
+  color: #fff0fa;
+}
+
+.promise div {
+  border-color: #f5dfff88;
+  background: linear-gradient(145deg, #ffffff30, #ffffff12);
+  box-shadow: 0 8px 25px #11133c30;
+}
+
+.gift-result {
+  background: linear-gradient(145deg, #ffffff28, #ffffff10);
+  border-color: #f8e3ff88;
+}
+
+.gift-name {
+  color: #fff0fa;
+  text-shadow: 0 0 15px #ffbfe6aa;
+}
+
+.gift-result p, footer {
+  color: #f4eaff;
+}
+
+.again {
+  color: #ffe3f5;
+}
+
+.spark {
+  color: #fff1c9;
+  text-shadow: 0 0 12px #ffd5f5;
+}
+
+.gift-box {
+  filter: drop-shadow(0 12px 25px #e5b7ff99);
+}
+
+footer span {
+  color: #ffbfe4;
+}
+
+section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+/* Pearl White Typography */
+h1,
+h2,
+h3,
+p,
+.subtitle,
+.eyebrow,
+.kicker,
+.time strong,
+.time span,
+.message-card p,
+.gift-name,
+.gift-result p,
+.promise div,
+footer,
+.again {
+  color: #FFFDF7 !important;
+  text-shadow: 0 1px 8px rgba(255, 220, 245, 0.65);
+}
+
+h1 {
+  background: linear-gradient(120deg, #FFFFFF, #FFF8ED, #FFE8F5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+button,
+.btn {
+  color: #70547D;
+}
+
+
+
+/* Soft bright pastel theme — keeps the original content and interactions */
+:root {
+  color-scheme: light;
+  --lav: #e8dcff;
+  --pink: #ffd9ec;
+  --muted: #766b87;
+}
+body {
+  color: #594d69;
+  background:
+    radial-gradient(ellipse at 12% 8%, #ffe3f0 0%, transparent 34%),
+    radial-gradient(ellipse at 88% 20%, #dff2ff 0%, transparent 36%),
+    radial-gradient(ellipse at 50% 85%, #eee5ff 0%, transparent 42%),
+    linear-gradient(145deg, #fffaf7 0%, #fff5fb 48%, #f5f2ff 100%);
+}
+#stars { opacity: .48; }
+.nebula {
+  background:
+    radial-gradient(ellipse at 18% 28%, #f8c9e766, transparent 38%),
+    radial-gradient(ellipse at 82% 54%, #c9e9ff66, transparent 36%),
+    radial-gradient(ellipse at 52% 90%, #e4d5ff55, transparent 38%);
+  filter: blur(36px);
+}
+.eyebrow, .kicker { color: #a47baf; text-shadow: none; }
+h1 {
+  background: linear-gradient(110deg, #a78acb 0%, #e89abd 48%, #8dbbd2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.amp { color: #df9cbd; }
+.subtitle, .count-label { color: #766b87; }
+.orbit {
+  border-color: #d8c5ed;
+  background: radial-gradient(circle, #ffffffaa, #f9edff44 68%, transparent 70%);
+  box-shadow: 0 0 48px #e6c9ef66, inset 0 0 42px #ffffffaa;
+}
+.orbit:before, .orbit:after { border-color: #d9c9e8aa; }
+.moon {
+  background: radial-gradient(circle at 32% 28%, #fff 0, #fff4fb 18%, #e7d9ff 58%, #b9a8d9 100%);
+  box-shadow: 0 0 35px #e5c8f088, 0 0 75px #d8c4f055;
+}
+.moon:after { background: #f8f3ff; opacity: .45; }
+.spark { color: #d99cbe; text-shadow: 0 0 12px #fff; }
+.time {
+  border: 1px solid #ead8ed;
+  background: #ffffffb8;
+  box-shadow: 0 8px 24px #bba9c51c;
+  backdrop-filter: blur(10px);
+}
+.time strong { color: #9878ac; text-shadow: none; }
+.time span { color: #81758c; }
+.btn {
+  border: 1px solid #f1cde1;
+  color: #765a82;
+  background: linear-gradient(110deg, #ffe4f0, #eee5ff 55%, #e2f3ff);
+  box-shadow: 0 8px 26px #d9b8d633;
+}
+.btn:hover { box-shadow: 0 12px 30px #d9b8d655; }
+.message-card, .gift-wrap {
+  border: 1px solid #ead8ed;
+  background: linear-gradient(145deg, #ffffffed, #fffaffd9);
+  box-shadow: 0 18px 48px #bba9c51c;
+  backdrop-filter: blur(12px);
+}
+.message-card:before { color: #e5b8d52b; }
+.message-card p { color: #665b70; text-shadow: none; }
+.signature { color: #c27fa7; }
+.promise div {
+  border: 1px solid #ead8ed;
+  background: #ffffffc9;
+  color: #71647c;
+  box-shadow: 0 7px 20px #bba9c51a;
+}
+.gift-wrap { background: linear-gradient(145deg, #ffffffed, #fff7fc); }
+.gift-box { filter: drop-shadow(0 10px 18px #d7b2d955); }
+.gift-box:before {
+  background: linear-gradient(120deg, #f4a9ce, #d69bdc);
+  border-color: #fff;
+}
+.gift-lid {
+  background: linear-gradient(110deg, #ffe0ef, #e9cafa);
+  border-color: #fff;
+}
+.gift-ribbon-v { background: linear-gradient(90deg, #fff0b9, #fffaf0, #f4d58c); }
+.gift-ribbon-h { background: linear-gradient(#fff0b9, #f4d58c); }
+.gift-result {
+  background: linear-gradient(145deg, #fff, #fff7fc);
+  border-color: #ecd9ee;
+}
+.gift-name { color: #a66f9a; text-shadow: none; }
+.gift-result p { color: #766b80; text-shadow: none; }
+.again { color: #a16f9a; }
+footer { color: #887b91; text-shadow: none; }
+footer span { color: #e99abd; }
+#fireworks { opacity: .8; }
+
+/* Override earlier global white-text rules for readable, gentle contrast */
+h2, h3, p, .subtitle, .eyebrow, .kicker, .time strong, .time span,
+.message-card p, .gift-name, .gift-result p, .promise div, footer, .again {
+  text-shadow: none !important;
+}
+h2 { color: #8d719f !important; }
+.gift-result p { color: #766b80 !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* Final theme: cute, soft pastel lavender */
+:root {
+  color-scheme: light;
+  --lavender: #eee7ff;
+  --lavender-deep: #a58bd4;
+  --ink: #665879;
+}
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 12%, #f7eaff 0%, transparent 36%),
+    radial-gradient(ellipse at 88% 18%, #e9e1ff 0%, transparent 38%),
+    radial-gradient(ellipse at 48% 92%, #f3eaff 0%, transparent 42%),
+    linear-gradient(145deg, #fffaff 0%, #f8f4ff 52%, #f0eaff 100%);
+}
+.nebula {
+  background:
+    radial-gradient(ellipse at 18% 28%, #d9c5ff66, transparent 40%),
+    radial-gradient(ellipse at 82% 54%, #efdcff66, transparent 38%),
+    radial-gradient(ellipse at 52% 90%, #cfc0ff55, transparent 40%);
+  filter: blur(38px);
+}
+.eyebrow, .kicker { color: #a18ac5; text-shadow: none; }
+h1 {
+  background: linear-gradient(110deg, #9b83c8 0%, #c5a6e8 52%, #e0b9df 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.amp { color: #c49edb; }
+.subtitle, .count-label { color: #786b8d; }
+.orbit {
+  border-color: #d9c9f0;
+  background: radial-gradient(circle, #fffaffcc, #eee5ff66 68%, transparent 70%);
+  box-shadow: 0 0 52px #d8c5f066, inset 0 0 44px #ffffffbb;
+}
+.orbit:before, .orbit:after { border-color: #d5c5edaa; }
+.moon {
+  background: radial-gradient(circle at 32% 28%, #fff 0, #fbf5ff 18%, #e2d5ff 58%, #b9a6dc 100%);
+  box-shadow: 0 0 38px #d9c6f099, 0 0 78px #cbb8ed66;
+}
+.moon:after { background: #f8f4ff; opacity: .5; }
+.spark { color: #b99bdc; text-shadow: 0 0 12px #fff; }
+.time {
+  border: 1px solid #e0d4f2;
+  background: #ffffffc9;
+  box-shadow: 0 8px 24px #a995c51c;
+}
+.time strong { color: #987ebc; text-shadow: none; }
+.time span { color: #81758f; }
+.btn {
+  border: 1px solid #d9c8ef;
+  color: #705a8d;
+  background: linear-gradient(115deg, #f2eaff, #e4d9ff 55%, #f8eaff);
+  box-shadow: 0 8px 26px #cbb8e855;
+}
+.btn:hover { box-shadow: 0 12px 32px #c5afe877; }
+.message-card, .gift-wrap {
+  border: 1px solid #e0d4f2;
+  background: linear-gradient(145deg, #ffffffef, #fbf8ffed);
+  box-shadow: 0 18px 48px #a995c51c;
+}
+.message-card:before { color: #cbb5e52b; }
+.message-card p { color: #6c6079; text-shadow: none; }
+.signature { color: #a184bd; }
+.promise div {
+  border: 1px solid #e0d4f2;
+  background: #ffffffd9;
+  color: #746783;
+  box-shadow: 0 7px 20px #a995c51a;
+}
+.gift-wrap { background: linear-gradient(145deg, #ffffffef, #f8f3ff); }
+.gift-box { filter: drop-shadow(0 10px 18px #bda8df66); }
+.gift-box:before {
+  background: linear-gradient(120deg, #c9b4ed, #a88bd4);
+  border-color: #fff;
+}
+.gift-lid {
+  background: linear-gradient(110deg, #eee3ff, #cdb9ef);
+  border-color: #fff;
+}
+.gift-ribbon-v { background: linear-gradient(90deg, #fff0fa, #fffaff, #e8d8ff); }
+.gift-ribbon-h { background: linear-gradient(#fff0fa, #e8d8ff); }
+.gift-result {
+  background: linear-gradient(145deg, #fff, #faf6ff);
+  border-color: #e3d7f2;
+}
+.gift-name { color: #9578b5; text-shadow: none; }
+.gift-result p { color: #786d83; text-shadow: none; }
+.again { color: #9276b0; }
+footer { color: #897d96; text-shadow: none; }
+footer span { color: #ad91d0; }
+h2 { color: #927bb0 !important; text-shadow: none !important; }
+#stars { opacity: .55; }
+#fireworks { opacity: .72; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="nebula"></div><canvas id="fireworks"></canvas>
+<main>
+<header class="hero">
+  <div class="eyebrow">A little universe made for two</div>
+  <h1>NamKheang</h1>
+  <p class="subtitle">ขอให้จักรวาลใจดีกับเราสองคนในปี 2027 ✨</p>
+  <div class="orbit" aria-label="ดวงจันทร์และดวงดาว">
+    <div class="moon"></div><i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i><i class="spark s4">✧</i>
+  </div>
+  <div class="count-label" id="countTitle">นับถอยหลังสู่ปีใหม่ 2027</div>
+  <div class="countdown" id="countdown">
+    <div class="time"><strong id="days">00</strong><span>วัน</span></div>
+    <div class="time"><strong id="hours">00</strong><span>ชั่วโมง</span></div>
+    <div class="time"><strong id="mins">00</strong><span>นาที</span></div>
+    <div class="time"><strong id="secs">00</strong><span>วินาที</span></div>
+  </div>
+  <button class="btn" id="openLetter">เปิดคำอวยพรของเรา 💌</button>
+  <div class="scroll">เลื่อนลงเพื่อพบข้อความพิเศษ ↓</div>
+</header>
+<section id="letter">
+  <div class="kicker">MY WISH FOR US</div>
+  <h2>ถึง NamKheang 💜</h2>
+  <div class="message-card" id="letterCard">
+    <p>ปีใหม่ 2027 นี้ ขอให้ NamKheang มีแต่รอยยิ้ม มีความสุขในทุก ๆ วัน สุขภาพแข็งแรง และขอให้ทุกสิ่งที่ตั้งใจไว้ค่อย ๆ กลายเป็นความจริงนะ</p>
+    <p>ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของชีวิต ขอบคุณทุกช่วงเวลาที่เราได้หัวเราะ ได้คุยกัน และได้มีกันและกัน ไม่ว่าปีที่ผ่านมาจะมีเรื่องดีหรือเรื่องยากแค่ไหน หวังว่าเราจะจับมือผ่านทุกอย่างไปด้วยกัน</p>
+    <p>ปีนี้อาจมีดาวเป็นล้านดวงบนท้องฟ้า และ NamKheang ก็ยังเป็นคนที่พิเศษเสมอ ขอให้ปี 2027 เป็นอีกหนึ่งปีที่เต็มไปด้วยความรัก ความเข้าใจ และความทรงจำดี ๆ ของเราสองคน</p>
+    <p>ขอให้เราได้เป็นรอยยิ้มของกันและกันไปนาน ๆ นะ รักนะ ❤️</p>
+    <div class="signature">ด้วยรัก ♡</div>
+  </div>
+  <div class="promise">
+    <div><b>🌙</b>จะอยู่ข้าง ๆ กัน</div>
+    <div><b>⭐</b>จะสร้างความทรงจำดี ๆ</div>
+    <div><b>💗</b>จะรักและเข้าใจกัน</div>
+  </div>
+</section>
+
+<section id="gift">
+  <div class="kicker">A LITTLE SURPRISE FOR YOU</div>
+  <h2>ของขวัญปีใหม่ 🎁</h2>
+  <p style="color:#d7d3ef;font-weight:300;line-height:1.9;margin:-6px auto 25px;max-width:560px">
+    แตะกล่องของขวัญเพื่อลุ้นรับของขวัญปีใหม่กันนะ ✨
+  </p>
+  <div class="gift-wrap">
+    <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="สุ่มของขวัญปีใหม่">
+      <div class="gift-lid"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div>
+      <div class="gift-bow">🎀</div>
+    </div>
+    <button class="btn" id="drawGift">สุ่มของขวัญเลย! 🎁</button>
+    <div class="gift-result" id="giftResult" aria-live="polite">
+      <div class="gift-emoji">🌟</div>
+      <div class="gift-name">ของขวัญยังรอเปิดอยู่...</div>
+      <p>ลุ้นรับของขวัญพิเศษที่ตั้งใจเตรียมไว้ให้ 💜</p>
+    </div>
+    <button class="again" id="againGift" hidden>สุ่มอีกครั้ง ↻</button>
+  </div>
+</section>
+
+<footer>Made with <span>♥</span> for NamKheang · New Year 2027</footer>
+</main>
+<script>
+const starCanvas=document.getElementById('stars'),sctx=starCanvas.getContext('2d');let stars=[];
+function resize(){starCanvas.width=innerWidth*devicePixelRatio;starCanvas.height=innerHeight*devicePixelRatio;sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random(),v:Math.random()*.012+.003}))}
+function drawStars(){sctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.v;if(s.a>1||s.a<.15)s.v*=-1;sctx.globalAlpha=s.a;sctx.fillStyle='#fff';sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fill()}sctx.globalAlpha=1;requestAnimationFrame(drawStars)}
+addEventListener('resize',resize);resize();drawStars();
+const target=new Date('2027-01-01T00:00:00+07:00').getTime();
+function tick(){let diff=Math.max(0,target-Date.now());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('mins').textContent=String(m).padStart(2,'0');document.getElementById('secs').textContent=String(s).padStart(2,'0');if(diff===0)document.getElementById('countTitle').textContent='สวัสดีปีใหม่ 2027! 🎉'}
+tick();setInterval(tick,1000);
+document.getElementById('openLetter').addEventListener('click',()=>{document.getElementById('letter').scrollIntoView({behavior:'smooth'});burst()});
+const fc=document.getElementById('fireworks'),fctx=fc.getContext('2d');let particles=[];
+function fitFire(){fc.width=innerWidth*devicePixelRatio;fc.height=innerHeight*devicePixelRatio;fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',fitFire);fitFire();
+function burst(){for(let j=0;j<5;j++){let x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.15+Math.random()*.45),h=Math.random()*60+270;for(let i=0;i<42;i++){let a=i/42*Math.PI*2,sp=Math.random()*3+1;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,h})}}}
+function animateFire(){fctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.014;fctx.globalAlpha=p.life;fctx.fillStyle=`hsl(${p.h},90%,75%)`;fctx.beginPath();fctx.arc(p.x,p.y,2,0,Math.PI*2);fctx.fill()}fctx.globalAlpha=1;requestAnimationFrame(animateFire)}animateFire();
+document.getElementById('openLetter').addEventListener('click',burst);
+
+const gifts=[
+ {emoji:"💵",name:"เงินรางวัล 200 บาท",desc:"ของขวัญเล็ก ๆ ขอให้ NamKheang มีความสุขนะ",weight:2},
+ {emoji:"💵",name:"เงินรางวัล 300 บาท",desc:"ขอให้เป็นทุนสำหรับสิ่งที่อยากได้สักอย่างนะ",weight:3},
+ {emoji:"💵",name:"เงินรางวัล 500 บาท",desc:"ขอให้ใช้เงินรางวัลนี้ซื้อความสุขให้ตัวเองนะ",weight:15},
+ {emoji:"💰",name:"เงินรางวัล 1,000 บาท",desc:"รางวัลพิเศษ ขอให้ยิ้มกว้าง ๆ เลยนะ",weight:20},
+ {emoji:"💖",name:"สร้อยข้อมือ",desc:"ของขวัญแทนความรัก เลือกใส่แล้วนึกถึงกันนะ",weight:10},
+ {emoji:"🧸",name:"ตุ๊กตา",desc:"ขอให้ตุ๊กตาตัวนี้เป็นเพื่อนกอดในวันที่คิดถึงกันนะ",weight:10},
+ {emoji:"🎁",name:"ของที่ NamKheang อยากได้",desc:"บอกได้เลยว่าอยากได้อะไร รางวัลนี้ตั้งใจให้เป็นพิเศษนะ",weight:25},
+ {emoji:"🎟️",name:"สิทธิ์สุ่มเพิ่ม 2 ครั้ง",desc:"เย้! ได้สิทธิ์เปิดกล่องของขวัญเพิ่มอีก 2 ครั้งเลย 💜",weight:15}
+];
+const drawBtn=document.getElementById('drawGift'),giftBox=document.getElementById('giftBox'),giftResult=document.getElementById('giftResult'),againBtn=document.getElementById('againGift');
+function drawGift(){const total=gifts.reduce((sum,g)=>sum+g.weight,0);let roll=Math.random()*total;let gift=gifts[gifts.length-1];for(const item of gifts){roll-=item.weight;if(roll<0){gift=item;break;}}giftBox.classList.remove('opening');void giftBox.offsetWidth;giftBox.classList.add('opening');giftResult.innerHTML=`<div class="gift-emoji">${gift.emoji}</div><div class="gift-name">${gift.name}</div><p>${gift.desc}</p>`;againBtn.hidden=false;burst()}
+drawBtn.addEventListener('click',drawGift);giftBox.addEventListener('click',drawGift);giftBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drawGift()}});againBtn.addEventListener('click',drawGift);
+
+</script>
+</body></html>
